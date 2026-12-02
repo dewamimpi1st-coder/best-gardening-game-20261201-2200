@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Patch Garden — a cozy gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">🌱</span><span class="brand-name">Sunny Patch Garden</span></div>
+    <div class="hud-stat" id="hud-coins" title="Coins — sell your harvest at the market to earn more">🪙 <b id="coins">40</b> coins</div>
+    <div class="hud-stat" id="hud-day" title="Day and season">📅 Day <b id="dayNum">1</b> · <b id="seasonName">Spring</b></div>
+    <div class="hud-stat" id="hud-weather" title="Today's weather — rain waters every plot for free">☀️ <b id="weatherName">Sunny</b></div>
+    <div class="hud-stat" id="hud-water" title="Watering can — click the pond to refill">💧 Can <span class="gauge"><span id="waterFill"></span></span> <b id="waterNum">10/10</b></div>
+    <div class="hud-stat quest" id="hud-quest" title="Current quest">🎯 <span id="questText">Plant your first seed</span> <b id="questProg">0/1</b></div>
+  </header>
+
+  <nav id="toolbar" aria-label="Tools">
+    <button class="tool" data-tool="water" title="Watering can (1) — click a plot to water it">
+      <span class="tool-icon">💧</span><span class="tool-label">Water</span><kbd>1</kbd></button>
+    <button class="tool" data-tool="hoe" title="Hoe (2) — clear a weed or pull up a plant">
+      <span class="tool-icon">🪓</span><span class="tool-label">Hoe</span><kbd>2</kbd></button>
+    <button class="tool" data-tool="basket" title="Harvest basket (3) — click a ripe plant to harvest it">
+      <span class="tool-icon">🧺</span><span class="tool-label">Harvest</span><kbd>3</kbd></button>
+    <span class="tool-sep" aria-hidden="true"></span>
+    <span class="tool-group-label">Plant seeds:</span>
+    <button class="tool seed" data-tool="seed-tomato" title="Plant a tomato (4) — 3 days to ripen, sells for 12 coins">
+      <span class="tool-icon tomato-dot"></span><span class="tool-label">Tomato</span><kbd>4</kbd></button>
+    <button class="tool seed" data-tool="seed-carrot" title="Plant a carrot (5) — 2 days to ripen, sells for 9 coins">
+      <span class="tool-icon carrot-dot"></span><span class="tool-label">Carrot</span><kbd>5</kbd></button>
+    <button class="tool seed" data-tool="seed-pumpkin" title="Plant a pumpkin (6) — 4 days to ripen, sells for 20 coins">
+      <span class="tool-icon pumpkin-dot"></span><span class="tool-label">Pumpkin</span><kbd>6</kbd></button>
+    <button class="tool seed" data-tool="seed-sunflower" title="Plant a sunflower (7) — 2 days to ripen, sells for 11 coins">
+      <span class="tool-icon sunflower-dot"></span><span class="tool-label">Sunflower</span><kbd>7</kbd></button>
+    <button class="tool seed" data-tool="seed-strawberry" title="Plant a strawberry (8) — 3 days to ripen, sells for 16 coins">
+      <span class="tool-icon strawberry-dot"></span><span class="tool-label">Strawberry</span><kbd>8</kbd></button>
+    <span class="tool-sep" aria-hidden="true"></span>
+    <button class="tool action" id="btn-refill" title="Refill the watering can at the pond (R)">💧 Refill <kbd>R</kbd></button>
+    <button class="tool action primary" id="btn-nextday" title="End the day — watered plants grow overnight (N)">🌙 Next Day <kbd>N</kbd></button>
+    <button class="tool action" id="btn-newgame" title="Start a fresh garden">↺ New</button>
+  </nav>
+
+  <main id="stage">
+    <section id="garden-wrap">
+      <canvas id="game" width="880" height="330" aria-label="Your garden beds"></canvas>
+      <div id="garden-hint">Click a plot with the selected tool. The pond (bottom-left) refills your can.</div>
+    </section>
+
+    <aside id="side">
+      <section class="panel" id="calendar-panel" aria-label="Season calendar">
+        <h2>🗓️ Season calendar</h2>
+        <div id="calendar"></div>
+        <div id="season-note">Spring — everything grows at full speed.</div>
+      </section>
+
+      <section class="panel" id="inventory-panel" aria-label="Inventory">
+        <h2>🎒 Inventory</h2>
+        <div id="inv-seeds" class="inv-row"></div>
+        <div id="inv-harvest" class="inv-row"></div>
+      </section>
+
+      <section class="panel" id="shop-panel" aria-label="Market">
+        <h2>🏪 Market</h2>
+        <div id="shop-seeds" class="shop-grid"></div>
+        <button id="btn-sell" class="sell-btn">Sell all harvest — <b id="sellValue">0</b> coins</button>
+        <div id="log" aria-live="polite">Welcome to Sunny Patch! Pick a seed, then click an empty plot to plant it.</div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="banner" hidden></div>
+  <pre id="testlog" hidden></pre>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
